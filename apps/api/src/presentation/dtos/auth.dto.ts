@@ -64,7 +64,7 @@ export class LoginDto implements LoginRequest {
 }
 
 export class BrowserLoginDto extends LoginDto {
-  @ApiProperty({ default: false })
+  @ApiProperty({ type: Boolean, default: false })
   @IsOptional()
   @IsBoolean()
   rememberMe = false;

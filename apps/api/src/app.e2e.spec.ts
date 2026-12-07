@@ -198,7 +198,7 @@ describe('API (e2e)', () => {
         })
         .expect(200);
 
-      const cookie = (response.headers['set-cookie'] as string[])[0];
+      const cookie = (response.headers['set-cookie'] as unknown as string[])[0];
       expect(cookie).toContain('certdocs_session=');
       expect(cookie).toContain('HttpOnly');
       expect(cookie).toContain('SameSite=Lax');
@@ -228,7 +228,9 @@ describe('API (e2e)', () => {
         .set('Origin', 'http://localhost:3000')
         .send({ email: 'maria@example.com', password: 'senha12345' })
         .expect(200)
-        .expect(({ body }) => expect(body.accessToken).toEqual(expect.any(String)));
+        .expect(({ body }) =>
+          expect(body.accessToken).toEqual(expect.any(String)),
+        );
       await request(server)
         .post('/api/certificate-requests')
         .set('Cookie', sessionCookie)
@@ -250,7 +252,7 @@ describe('API (e2e)', () => {
         .send({ email: 'maria@example.com', password: 'senha12345' })
         .expect(200);
 
-      const cookie = (response.headers['set-cookie'] as string[])[0];
+      const cookie = (response.headers['set-cookie'] as unknown as string[])[0];
       expect(cookie).toContain('HttpOnly');
       expect(cookie).not.toContain('Max-Age');
     });
@@ -266,9 +268,7 @@ describe('API (e2e)', () => {
       expect(response.headers['access-control-allow-origin']).toBe(
         'http://localhost:4200',
       );
-      expect(response.headers['access-control-allow-credentials']).toBe(
-        'true',
-      );
+      expect(response.headers['access-control-allow-credentials']).toBe('true');
     });
 
     it('rejeita body com campos ausentes ou desconhecidos', async () => {

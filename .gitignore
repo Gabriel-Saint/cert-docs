@@ -64,3 +64,6 @@ __screenshots__/
 
 # PDFs de certificados emitidos em desenvolvimento
 storage/
+
+# Planejamento local, fora dos commits
+/agents/
